@@ -1,0 +1,52 @@
+﻿
+namespace aula01
+{
+    internal class MenuPrincipal
+    {
+        // =================================
+        // MENU PRINCIPAL
+        // =================================
+
+        private static ConsoleKeyInfo MenuOpcoesExibir()
+        {
+            Console.Clear();
+
+            Console.WriteLine("### Menu de Opções ###");
+            Console.WriteLine();
+            Console.WriteLine("0. Sair");
+            Console.WriteLine("1. Calculadora Simples");
+            Console.WriteLine("2. Calcular Idade");
+            Console.WriteLine();
+            Console.Write("Opção: ");
+
+            return Console.ReadKey(intercept: true);
+        }
+
+        public static void Iniciar()
+        {
+            ConsoleKeyInfo tecla;
+
+            do
+            {
+                tecla = MenuOpcoesExibir();
+
+                switch (tecla.KeyChar)
+                {
+                    case '0':
+                        Console.WriteLine("\nSaindo do programa...");
+                        break;
+
+                    case '1':
+                        MenuCalculadora.Iniciar();
+                        break;
+
+                    default:
+                        Console.WriteLine("\nOpção inválida. Tente novamente.");
+                        Console.ReadKey();
+                        break;
+                }
+
+            } while (tecla.KeyChar != '0');
+        }
+    }
+}
