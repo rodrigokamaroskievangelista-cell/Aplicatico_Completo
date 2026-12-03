@@ -12,11 +12,12 @@ namespace aula01
         {
             Console.Clear();
 
-            Console.WriteLine("### Calcular Idade ###");
+            Console.WriteLine("### Calendário Geral - Idade ###");
             Console.WriteLine();
             Console.WriteLine("0. Retornar");
             Console.WriteLine("1. MM/DD/AAAA - Calcular Idade");
             Console.WriteLine("2. Maior / Menor idade");
+            Console.WriteLine("3. Verfificar ano Bissexto");
             Console.WriteLine();
             Console.Write("Opção: ");
 
@@ -63,55 +64,55 @@ namespace aula01
         // CALCULAR IDADE
         // =================================
 
-       private static void CalcularIdade()
-{
-    Console.Clear();
-
-    Console.WriteLine("### Calcular Idade ###");
-    Console.Write("Digite sua data de nascimento (MM/DD/AAAA): ");
-
-    string? entrada = Console.ReadLine();
-
-    if (DateTime.TryParseExact(
-        entrada,
-        "MM/dd/yyyy",
-        CultureInfo.InvariantCulture,
-        DateTimeStyles.None,
-        out DateTime nascimento))
-    {
-        DateTime hoje = DateTime.Today;
-
-        if (nascimento.Date > hoje)
+        private static void CalcularIdade()
         {
-            Console.WriteLine("Data de nascimento inválida.");
-            return;
+            Console.Clear();
+
+            Console.WriteLine("### Calcular Idade ###");
+            Console.Write("Digite sua data de nascimento (MM/DD/AAAA): ");
+
+            string? entrada = Console.ReadLine();
+
+            if (DateTime.TryParseExact(
+                entrada,
+                "MM/dd/yyyy",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out DateTime nascimento))
+            {
+                DateTime hoje = DateTime.Today;
+
+                if (nascimento.Date > hoje)
+                {
+                    Console.WriteLine("Data de nascimento inválida.");
+                    return;
+                }
+
+                int idade = hoje.Year - nascimento.Year;
+                if (nascimento.Date > hoje.AddYears(-idade))
+                {
+                    idade--;
+                }
+
+                int mesesTotais = (hoje.Year - nascimento.Year) * 12 + hoje.Month - nascimento.Month;
+                if (nascimento.Day > hoje.Day)
+                {
+                    mesesTotais--;
+                }
+
+                TimeSpan idadeEmDias = hoje - nascimento;
+
+                Console.WriteLine($"Você nasceu em: {nascimento:dd/MM/yyyy}");
+                Console.WriteLine($"Hoje é: {hoje:dd/MM/yyyy}");
+                Console.WriteLine($"Sua idade é: {idade} anos.");
+                Console.WriteLine($"Você tem {mesesTotais} meses de vida.");
+                Console.WriteLine($"Você tem {idadeEmDias.Days} dias de vida.");
+            }
+            else
+            {
+                Console.WriteLine("Data inválida! Utilize MM/DD/AAAA.");
+            }
         }
-
-        int idade = hoje.Year - nascimento.Year;
-        if (nascimento.Date > hoje.AddYears(-idade))
-        {
-            idade--;
-        }
-
-        int mesesTotais = (hoje.Year - nascimento.Year) * 12 + hoje.Month - nascimento.Month;
-        if (nascimento.Day > hoje.Day)
-        {
-            mesesTotais--;
-        }
-
-        TimeSpan idadeEmDias = hoje - nascimento;
-
-        Console.WriteLine($"Você nasceu em: {nascimento:dd/MM/yyyy}");
-        Console.WriteLine($"Hoje é: {hoje:dd/MM/yyyy}");
-        Console.WriteLine($"Sua idade é: {idade} anos.");
-        Console.WriteLine($"Você tem {mesesTotais} meses de vida.");
-        Console.WriteLine($"Você tem {idadeEmDias.Days} dias de vida.");
-    }
-    else
-    {
-        Console.WriteLine("Data inválida! Utilize MM/DD/AAAA.");
-    }
-}
         // =================================
         // MAIOR / MENOR DE IDADE
         // =================================
@@ -139,5 +140,16 @@ namespace aula01
                 Console.WriteLine("Idade inválida.");
             }
         }
+        // =================================
+        // VERIFICAR ANO BISSEXTO
+        // =================================
+
+        private static void VerificarAnoBissexto()
+        {
+            Console.Clear();
+            Console.WriteLine("### Verificar Ano Bissexto ###");
+
+        }
     }
 }
+

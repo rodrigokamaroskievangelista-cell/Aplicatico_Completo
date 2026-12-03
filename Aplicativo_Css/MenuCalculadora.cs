@@ -4,14 +4,14 @@ namespace aula01
     internal class MenuCalculadora
     {
         // =================================
-        // MENU CALCULADORA SIMPLES
+        // MENU CALCULADORA BÁSICA
         // =================================
 
         private static ConsoleKeyInfo MenuOpcoesExibir()
         {
             Console.Clear();
 
-            Console.WriteLine("### Calculadora Simples ###");
+            Console.WriteLine("### Calculadora Científica ###");
             Console.WriteLine();
             Console.WriteLine("0. Retornar");
             Console.WriteLine("1. Soma");
@@ -23,6 +23,7 @@ namespace aula01
             Console.WriteLine("7. Números Múltiplos");
             Console.WriteLine("8. Calcular Base e Altura do Triângulo");
             Console.WriteLine("9. Calcular IMC");
+            
 
             Console.WriteLine();
             Console.Write("Opção: ");
