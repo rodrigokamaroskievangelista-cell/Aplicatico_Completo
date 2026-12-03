@@ -74,13 +74,13 @@ namespace aula01
             Console.Clear();
 
             Console.WriteLine("### Calcular Idade ###");
-            Console.Write("Digite sua data de nascimento (MM/DD/AAAA): ");
+            Console.Write("Digite sua data de nascimento (DD/MM/AAAA): ");
 
             string? entrada = Console.ReadLine();
 
             if (DateTime.TryParseExact(
                 entrada,
-                "MM/dd/yyyy",
+                "dd/MM/yyyy",
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.None,
                 out DateTime nascimento))
