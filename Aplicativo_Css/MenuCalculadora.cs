@@ -1,4 +1,6 @@
 ﻿
+using System.Runtime.CompilerServices;
+
 namespace aula01
 {
     internal class MenuCalculadora
@@ -23,7 +25,6 @@ namespace aula01
             Console.WriteLine("7. Números Múltiplos");
             Console.WriteLine("8. Calcular Base e Altura do Triângulo");
             Console.WriteLine("9. Calcular IMC");
-            
 
             Console.WriteLine();
             Console.Write("Opção: ");

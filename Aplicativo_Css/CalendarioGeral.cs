@@ -17,8 +17,9 @@ namespace aula01
             Console.WriteLine();
             Console.WriteLine("0. Retornar");
             Console.WriteLine("1. MM/DD/AAAA - Calcular Idade");
-            Console.WriteLine("2. Maior / Menor idade");
+            Console.WriteLine("2. Verificar Maioridade");
             Console.WriteLine("3. Verfificar ano Bissexto");
+            Console.WriteLine("4. Verificar Maior/Menor");
             Console.WriteLine();
             Console.Write("Opção: ");
 
@@ -56,6 +57,11 @@ namespace aula01
                         Console.ReadKey();
                         break;
 
+                    case '4':
+                        VerificarMaiorMenor();
+                        Console.ReadKey();
+                        break;
+
                     default:
                         Console.WriteLine("\nOpção inválida.");
                         Console.ReadKey();
@@ -64,9 +70,9 @@ namespace aula01
 
             } while (tecla.KeyChar != '0');
         }
-        
+
         #region Funções de Cálculo de Idade
- 
+
         private static void CalcularIdade()
         {
             Console.Clear();
@@ -117,9 +123,9 @@ namespace aula01
             }
         }
         #endregion
-        
+
         #region Verificar Maioridade
-      
+
         private static void VerificarMaioridade()
         {
             Console.Clear();
@@ -160,7 +166,7 @@ namespace aula01
         #endregion
 
         #region Verificar Ano Bissexto
- 
+
         private static void VerificarAnoBissexto()
         {
             Console.Clear();
@@ -186,5 +192,38 @@ namespace aula01
             }
         }
         #endregion
+
+        private static double LerNumero(string mensagem)
+        {
+            double numero;
+
+            while (true)
+            {
+                Console.Write(mensagem);
+
+                if (double.TryParse(Console.ReadLine(), out numero))
+                {
+                    return numero;
+                }
+
+                Console.WriteLine("Valor inválido! Digite um número.");
+            }
+        }
+        private static void VerificarMaiorMenor()
+        {
+            Console.Clear();
+            Console.WriteLine("### Verificar Número Maior e Menor ###");
+
+            double num1 = LerNumero("Digite número A: ");
+            double num2 = LerNumero("Digite número B: ");
+
+            double maior = Math.Max(num1, num2);
+            double menor = Math.Min(num1, num2);
+
+            Console.WriteLine($"\nOs números digitados foram: A = {num1}, B = {num2}");
+            Console.WriteLine($"O maior número é: {maior}");
+            Console.WriteLine($"O menor número é: {menor}");
+            Console.WriteLine($"Ordem do maior para o menor: {maior} , {menor}");
+        }
     }
 }
