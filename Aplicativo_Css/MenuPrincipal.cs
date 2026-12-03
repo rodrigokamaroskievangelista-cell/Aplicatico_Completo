@@ -16,6 +16,7 @@ namespace aula01
             Console.WriteLine("0. Sair");
             Console.WriteLine("1. Calculadora Científica");
             Console.WriteLine("2. Calendário Geral");
+            Console.WriteLine("3. Conversor de Temperatura");
             Console.WriteLine();
             Console.Write("Opção: ");
 
@@ -42,6 +43,10 @@ namespace aula01
 
                     case '2':
                         Menu_Calculo_Idade.Iniciar();
+                        break;
+
+                    case '3':
+                        InverTemperatura.Iniciar();
                         break;
 
                     default:

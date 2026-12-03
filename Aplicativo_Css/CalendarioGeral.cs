@@ -4,6 +4,7 @@ namespace aula01
 {
     internal class Menu_Calculo_Idade
     {
+
         // =================================
         // MENU CALCULAR IDADE
         // =================================
@@ -23,7 +24,6 @@ namespace aula01
 
             return Console.ReadKey(intercept: true);
         }
-
         // =================================
         // CONTROLE DO MENU
         // =================================
@@ -64,11 +64,9 @@ namespace aula01
 
             } while (tecla.KeyChar != '0');
         }
-
-        // =================================
-        // CALCULAR IDADE
-        // =================================
-
+        
+        #region Funções de Cálculo de Idade
+ 
         private static void CalcularIdade()
         {
             Console.Clear();
@@ -118,37 +116,51 @@ namespace aula01
                 Console.WriteLine("Data inválida! Utilize MM/DD/AAAA.");
             }
         }
-        // =================================
-        // MAIOR / MENOR DE IDADE
-        // =================================
-
+        #endregion
+        
+        #region Verificar Maioridade
+      
         private static void VerificarMaioridade()
         {
             Console.Clear();
-
             Console.WriteLine("### Maior / Menor idade ###");
             Console.Write("Digite sua idade: ");
 
-            if (int.TryParse(Console.ReadLine(), out int idade) && idade >= 0)
+            try
             {
-                if (idade >= 18)
+                if (int.TryParse(Console.ReadLine(), out int idade) && idade >= 0)
                 {
-                    Console.WriteLine("Você é maior de idade.");
+                    if (idade > 140)
+                    {
+                        Console.WriteLine("Uma pessoa não pode viver mais de 140 anos.");
+                    }
+                    else if (idade == 67)
+                    {
+                        Console.WriteLine("         .  *  .   \\  |  /   .  *  .\n      *    .   /\\_____/\\   .    *\n         .    (  -_ -   )  --- AURA MAXIMA ---\n      *    .  /         \\  .    *\n         .   /  (     )  \\  .\n            (___)-----(___)\n  ===============================================\n  || VOCÊ E DE MAIOR E ESTA FARMANDO AURA MAXIMA! ||\n  ===============================================");
+                    }
+                    else if (idade >= 18)
+                    {
+                        Console.WriteLine("Você é maior de idade.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Você é menor de idade.");
+                    }
                 }
                 else
                 {
-                    Console.WriteLine("Você é menor de idade.");
+                    Console.WriteLine("ERRO: Colocar Apenas Números Inteiros. ");
                 }
             }
-            else
+            catch (Exception ex)
             {
-                Console.WriteLine("Idade inválida.");
+                Console.WriteLine($"Erro inesperado: {ex.Message}");
             }
         }
-        // =================================
-        // VERIFICAR ANO BISSEXTO
-        // =================================
+        #endregion
 
+        #region Verificar Ano Bissexto
+ 
         private static void VerificarAnoBissexto()
         {
             Console.Clear();
@@ -173,7 +185,6 @@ namespace aula01
                 Console.WriteLine("Ano inválido.");
             }
         }
+        #endregion
     }
 }
-
-
