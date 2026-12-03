@@ -127,7 +127,8 @@ namespace aula01
         // =================================
         // FUNÇÕES DE CÁLCULO
         // =================================
-
+       
+        #region Soma
         private static void Soma()
         {
             Console.Clear();
@@ -140,7 +141,9 @@ namespace aula01
 
             Console.WriteLine($"O resultado da soma é: {resultado}");
         }
+        #endregion
 
+        #region Subtração
         private static void Subtracao()
         {
             Console.Clear();
@@ -153,7 +156,9 @@ namespace aula01
 
             Console.WriteLine($"O resultado da subtração é: {resultado}");
         }
+        #endregion
 
+        #region Multiplicação
         private static void Multiplicacao()
         {
             Console.Clear();
@@ -166,7 +171,9 @@ namespace aula01
 
             Console.WriteLine($"O resultado da multiplicação é: {resultado}");
         }
+        #endregion
 
+        #region Divisão
         private static void Divisao()
         {
             Console.Clear();
@@ -186,7 +193,9 @@ namespace aula01
                 Console.WriteLine($"O resultado da divisão é: {resultado}");
             }
         }
+        #endregion
 
+        #region Exponenciação
         private static void Exponenciacao()
 
         {
@@ -200,7 +209,9 @@ namespace aula01
 
             Console.WriteLine($"O resultado da exponenciação é: {resultado}");
         }
+        #endregion
 
+        #region Calcular Base e Altura do Triângulo
         private static void CalcularBaseAlturaTriangulo()
         {
             Console.Clear();
@@ -213,7 +224,9 @@ namespace aula01
 
             Console.WriteLine($"A área do triângulo é: {area}");
         }
+        #endregion  
 
+        #region Calcular IMC
         private static void CalcularIMC()
         {
             Console.Clear();
@@ -233,11 +246,13 @@ namespace aula01
                 Console.WriteLine($"O IMC é: {imc:F2}");
             }
         }
+        #endregion
 
         // =================================
         // FUNÇÕES DE VERIFICAÇÃO
         // =================================
 
+        #region Verificar Par ou Ímpar
         private static void ParImpar()
         {
             Console.Clear();
@@ -258,7 +273,9 @@ namespace aula01
                 Console.WriteLine($"O número {num} é Ímpar.");
             }
         }
+        #endregion
 
+        #region Verificar Múltiplos
         private static void Multiplos()
         {
             Console.Clear();
@@ -280,5 +297,6 @@ namespace aula01
                 Console.WriteLine($"{num1} não é múltiplo de {num2}.");
             }
         }
+        #endregion
     }
 }

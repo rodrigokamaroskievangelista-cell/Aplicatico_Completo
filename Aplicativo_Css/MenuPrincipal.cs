@@ -15,8 +15,9 @@ namespace aula01
             Console.WriteLine();
             Console.WriteLine("0. Sair");
             Console.WriteLine("1. Calculadora Científica");
-            Console.WriteLine("2. Calendário Geral");
+            Console.WriteLine("2. Cálculos de Dias - Idade");
             Console.WriteLine("3. Conversor de Temperatura");
+
             Console.WriteLine();
             Console.Write("Opção: ");
 

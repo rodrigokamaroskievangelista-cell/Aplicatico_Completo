@@ -13,13 +13,14 @@ namespace aula01
         {
             Console.Clear();
 
-            Console.WriteLine("### Calendário Geral - Idade ###");
+            Console.WriteLine("### Calendário - Idade ###");
             Console.WriteLine();
             Console.WriteLine("0. Retornar");
             Console.WriteLine("1. MM/DD/AAAA - Calcular Idade");
             Console.WriteLine("2. Verificar Maioridade");
             Console.WriteLine("3. Verfificar ano Bissexto");
             Console.WriteLine("4. Verificar Maior/Menor");
+            Console.WriteLine("5. Dia da Semana");
             Console.WriteLine();
             Console.Write("Opção: ");
 
@@ -59,6 +60,11 @@ namespace aula01
 
                     case '4':
                         VerificarMaiorMenor();
+                        Console.ReadKey();
+                        break;
+
+                    case '5':
+                        VerficarDiaSemana();
                         Console.ReadKey();
                         break;
 
@@ -193,6 +199,7 @@ namespace aula01
         }
         #endregion
 
+        #region Ler Número
         private static double LerNumero(string mensagem)
         {
             double numero;
@@ -209,6 +216,9 @@ namespace aula01
                 Console.WriteLine("Valor inválido! Digite um número.");
             }
         }
+        #endregion
+
+        #region Verificar Maior e Menor
         private static void VerificarMaiorMenor()
         {
             Console.Clear();
@@ -224,6 +234,36 @@ namespace aula01
             Console.WriteLine($"O maior número é: {maior}");
             Console.WriteLine($"O menor número é: {menor}");
             Console.WriteLine($"Ordem do maior para o menor: {maior} , {menor}");
+        }
+        #endregion
+
+        #region Verificar Dia da Semana
+        private static void VerficarDiaSemana()
+        {
+            Console.Clear();
+            Console.WriteLine("### Verificar Dia da Semana ###");
+            Console.Write("Digite o dia da semana (1-7): ");
+
+            if (int.TryParse(Console.ReadLine(), out int dia) && dia >= 1 && dia <= 7)
+            {
+                string diaSemana = dia switch
+                {
+                    1 => "Segunda-feira",
+                    2 => "Terça-feira",
+                    3 => "Quarta-feira",
+                    4 => "Quinta-feira",
+                    5 => "Sexta-feira",
+                    6 => "Sábado",
+                    7 => "Domingo",
+                    _ => "ERRO: Dia inválido apenas números de 1 a 7.",
+                };
+                Console.WriteLine($"O dia da semana é: {diaSemana}");
+            }
+            else
+            {
+                Console.WriteLine("ERRO: Dia inválido apenas números de 1 a 7.");
+            }
+        #endregion
         }
     }
 }
