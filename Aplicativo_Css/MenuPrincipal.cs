@@ -16,7 +16,7 @@ namespace aula01
             Console.WriteLine("0. Sair");
             Console.WriteLine("1. Calculadora Científica");
             Console.WriteLine("2. Calcular Idade");
-            Console.WriteLine("3. Verificar Ano Bissexto");
+            Console.WriteLine("3. Verificar Calendário");
             Console.Write("Opção: ");
 
             return Console.ReadKey(intercept: true);
@@ -44,12 +44,15 @@ namespace aula01
                         Menu_Calculo_Idade.Iniciar();
                         break;
 
+                    case '3':
+                        Menu_Calculo_Idade.Iniciar(); 
+                        break;
+
                     default:
                         Console.WriteLine("\nOpção inválida. Tente novamente.");
                         Console.ReadKey();
                         break;
                 }
-
             } while (tecla.KeyChar != '0');
         }
     }

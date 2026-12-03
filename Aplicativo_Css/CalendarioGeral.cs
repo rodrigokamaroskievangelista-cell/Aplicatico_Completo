@@ -51,6 +51,11 @@ namespace aula01
                         Console.ReadKey();
                         break;
 
+                    case '3':
+                        VerificarAnoBissexto();
+                        Console.ReadKey();
+                        break;
+
                     default:
                         Console.WriteLine("\nOpção inválida.");
                         Console.ReadKey();
@@ -148,8 +153,27 @@ namespace aula01
         {
             Console.Clear();
             Console.WriteLine("### Verificar Ano Bissexto ###");
+            Console.Write("Digite o ano: ");
 
+            if (int.TryParse(Console.ReadLine(), out int ano) && ano > 0)
+            {
+                bool ehBissexto = (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
+
+                if (ehBissexto)
+                {
+                    Console.WriteLine($"O ano {ano} é bissexto.");
+                }
+                else
+                {
+                    Console.WriteLine($"O ano {ano} não é bissexto.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Ano inválido.");
+            }
         }
     }
 }
+
 
