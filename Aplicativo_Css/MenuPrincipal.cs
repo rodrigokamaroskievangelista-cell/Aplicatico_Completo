@@ -14,7 +14,7 @@ namespace aula01
             Console.WriteLine("### Menu de Opções ###");
             Console.WriteLine();
             Console.WriteLine("0. Sair");
-            Console.WriteLine("1. Calculadora Simples");
+            Console.WriteLine("1. Calculadora Científica");
             Console.WriteLine("2. Calcular Idade");
             Console.WriteLine();
             Console.Write("Opção: ");
@@ -38,6 +38,10 @@ namespace aula01
 
                     case '1':
                         MenuCalculadora.Iniciar();
+                        break;
+
+                    case '2':
+                        Menu_Calculo_Idade.Iniciar();
                         break;
 
                     default:

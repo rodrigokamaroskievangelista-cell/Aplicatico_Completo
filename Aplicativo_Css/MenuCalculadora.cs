@@ -21,6 +21,8 @@ namespace aula01
             Console.WriteLine("5. Exponenciação");
             Console.WriteLine("6. Par ou Ímpar");
             Console.WriteLine("7. Números Múltiplos");
+            Console.WriteLine("8. Calcular Base e Altura do Triângulo");
+            Console.WriteLine("9. Calcular IMC");
 
             Console.WriteLine();
             Console.Write("Opção: ");
@@ -61,7 +63,7 @@ namespace aula01
                         break;
 
                     case '4':
-                        Divisao();
+                        Divisao(); Console.WriteLine();
                         Console.ReadKey();
                         break;
 
@@ -77,6 +79,16 @@ namespace aula01
 
                     case '7':
                         Multiplos();
+                        Console.ReadKey();
+                        break;
+                    
+                    case '8':
+                        CalcularBaseAlturaTriangulo();
+                        Console.ReadKey();
+                        break;
+
+                    case '9':
+                        CalcularIMC();
                         Console.ReadKey();
                         break;
 
@@ -174,6 +186,7 @@ namespace aula01
         }
 
         private static void Exponenciacao()
+
         {
             Console.Clear();
             Console.WriteLine("### Exponenciação ###");
@@ -184,6 +197,39 @@ namespace aula01
             double resultado = Math.Pow(baseNum, expoente);
 
             Console.WriteLine($"O resultado da exponenciação é: {resultado}");
+        }
+
+        private static void CalcularBaseAlturaTriangulo()
+        {
+            Console.Clear();
+            Console.WriteLine("### Calcular Base e Altura do Triângulo ###");
+
+            double baseTriangulo = LerNumero("Digite a base do triângulo: ");
+            double alturaTriangulo = LerNumero("Digite a altura do triângulo: ");
+
+            double area = (baseTriangulo * alturaTriangulo) / 2;
+
+            Console.WriteLine($"A área do triângulo é: {area}");
+        }
+
+        private static void CalcularIMC()
+        {
+            Console.Clear();
+            Console.WriteLine("### Calcular IMC ###");
+
+            double peso = LerNumero("Digite o peso em kg:");
+            double altura = LerNumero("Digite a altura em metros:");   
+
+            if (altura <= 0)
+            {
+                Console.WriteLine("Erro: A altura deve ser maior que zero.");
+                return;
+            }
+            else
+            {
+                double imc = peso / (altura * altura);
+                Console.WriteLine($"O IMC é: {imc:F2}");
+            }
         }
 
         // =================================
