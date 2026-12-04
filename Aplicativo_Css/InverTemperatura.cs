@@ -46,7 +46,7 @@
         #region Função Ler Número
         private static double LerNumero(string mensagem)
         {
-            double numero;
+            double numero; 
 
             while (true)
             {
