@@ -35,9 +35,10 @@ namespace aula01
         {
             return hora switch
             {
-                >= 6 and < 12 => "Matutino",
-                >= 12 and < 18 => "Vespertino",
-                _ => "Noturno"
+                >= 0 and < 6 => "Madrugada",
+                >= 6 and < 12 => "Matutino - Manhã",
+                >= 12 and < 18 => "Vespertino - Tarde",
+                _ => "Noturno - Noite"
             };
         }
     }
