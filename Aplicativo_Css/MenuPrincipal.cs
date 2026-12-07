@@ -18,6 +18,7 @@ namespace aula01
             Console.WriteLine("2. Cálculos de Dias - Idade");
             Console.WriteLine("3. Conversor de Temperatura");
             Console.WriteLine("4. Cronograma de Horas - Manhã - Tarde - Noite");
+            Console.WriteLine("Tabelas");
 
             Console.WriteLine();
             Console.Write("Opção: ");
