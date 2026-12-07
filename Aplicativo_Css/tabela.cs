@@ -7,7 +7,8 @@ namespace aula01
             Console.Clear()
 
             Console.WriteLine("Tabelas - Criaçoes");
-            
+            Console.WriteLine("")
+
         }
     }
 }
