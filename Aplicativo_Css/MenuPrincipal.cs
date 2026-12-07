@@ -1,5 +1,4 @@
-﻿
-namespace aula01
+﻿namespace aula01
 {
     internal class MenuPrincipal
     {
@@ -18,6 +17,7 @@ namespace aula01
             Console.WriteLine("2. Cálculos de Dias - Idade");
             Console.WriteLine("3. Conversor de Temperatura");
             Console.WriteLine("4. Cronograma de Horas - Manhã - Tarde - Noite - Madrugada");
+
             Console.WriteLine("5. Tabelas");
 
             Console.WriteLine();
@@ -55,9 +55,9 @@ namespace aula01
                     case '4':
                         CronogramaHoras.Iniciar();
                         break;
-
+                    
                     case '5':
-                        Tabelas.Iniciar();
+                        Tabelas.Iniciar():
                         break;
 
                     default:
