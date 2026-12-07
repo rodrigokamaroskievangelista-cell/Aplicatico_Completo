@@ -17,9 +17,7 @@
             Console.WriteLine("2. Cálculos de Dias - Idade");
             Console.WriteLine("3. Conversor de Temperatura");
             Console.WriteLine("4. Cronograma de Horas - Manhã - Tarde - Noite - Madrugada");
-
             Console.WriteLine("5. Tabelas");
-
             Console.WriteLine();
             Console.Write("Opção: ");
 
@@ -57,7 +55,7 @@
                         break;
                     
                     case '5':
-                        Tabelas.Iniciar():
+                        Tabelas.Iniciar();
                         break;
 
                     default:
