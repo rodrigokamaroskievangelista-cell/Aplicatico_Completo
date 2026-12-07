@@ -1,10 +1,8 @@
 using System.Globalization;
-
 namespace aula01
 {
     internal class Menu_Calculo_Idade
     {
-
         // =================================
         // MENU CALCULAR IDADE
         // =================================
@@ -16,16 +14,18 @@ namespace aula01
             Console.WriteLine("### Calendário - Idade ###");
             Console.WriteLine();
             Console.WriteLine("0. Retornar");
-            Console.WriteLine("1. MM/DD/AAAA - Calcular Idade");
+            Console.WriteLine("1. Calcular Idade");
             Console.WriteLine("2. Verificar Maioridade");
-            Console.WriteLine("3. Verfificar ano Bissexto");
+            Console.WriteLine("3. Verificar Ano Bissexto");
             Console.WriteLine("4. Verificar Maior/Menor");
             Console.WriteLine("5. Dia da Semana");
+            Console.WriteLine("6. Verificar Maior Número");
             Console.WriteLine();
             Console.Write("Opção: ");
 
             return Console.ReadKey(intercept: true);
         }
+
         // =================================
         // CONTROLE DO MENU
         // =================================
@@ -68,6 +68,11 @@ namespace aula01
                         Console.ReadKey();
                         break;
 
+                    case '6':
+                        VerificarMaiorNumero();
+                        Console.ReadKey();
+                        break;
+
                     default:
                         Console.WriteLine("\nOpção inválida.");
                         Console.ReadKey();
@@ -77,7 +82,7 @@ namespace aula01
             } while (tecla.KeyChar != '0');
         }
 
-        #region Funções de Cálculo de Idade
+        #region Calcular Idade
 
         private static void CalcularIdade()
         {
@@ -104,12 +109,16 @@ namespace aula01
                 }
 
                 int idade = hoje.Year - nascimento.Year;
+
                 if (nascimento.Date > hoje.AddYears(-idade))
                 {
                     idade--;
                 }
 
-                int mesesTotais = (hoje.Year - nascimento.Year) * 12 + hoje.Month - nascimento.Month;
+                int mesesTotais =
+                    (hoje.Year - nascimento.Year) * 12
+                    + hoje.Month - nascimento.Month;
+
                 if (nascimento.Day > hoje.Day)
                 {
                     mesesTotais--;
@@ -125,9 +134,10 @@ namespace aula01
             }
             else
             {
-                Console.WriteLine("Data inválida! Utilize MM/DD/AAAA.");
+                Console.WriteLine("Data inválida! Utilize DD/MM/AAAA.");
             }
         }
+
         #endregion
 
         #region Verificar Maioridade
@@ -135,40 +145,45 @@ namespace aula01
         private static void VerificarMaioridade()
         {
             Console.Clear();
+
             Console.WriteLine("### Maior / Menor idade ###");
             Console.Write("Digite sua idade: ");
 
-            try
+            if (int.TryParse(Console.ReadLine(), out int idade) && idade >= 0)
             {
-                if (int.TryParse(Console.ReadLine(), out int idade) && idade >= 0)
+                if (idade > 140)
                 {
-                    if (idade > 140)
-                    {
-                        Console.WriteLine("Uma pessoa não pode viver mais de 140 anos.");
-                    }
-                    else if (idade == 67)
-                    {
-                        Console.WriteLine("         .  *  .   \\  |  /   .  *  .\n      *    .   /\\_____/\\   .    *\n         .    (  -_ -   )  --- AURA MAXIMA ---\n      *    .  /         \\  .    *\n         .   /  (     )  \\  .\n            (___)-----(___)\n  ===============================================\n  || VOCÊ E DE MAIOR E ESTA FARMANDO AURA MAXIMA! ||\n  ===============================================");
-                    }
-                    else if (idade >= 18)
-                    {
-                        Console.WriteLine("Você é maior de idade.");
-                    }
-                    else
-                    {
-                        Console.WriteLine("Você é menor de idade.");
-                    }
+                    Console.WriteLine("Uma pessoa não pode viver mais de 140 anos.");
+                }
+                else if (idade == 67)
+                {
+                    Console.WriteLine(
+                        "         .  *  .   \\  |  /   .  *  .\n" +
+                        "      *    .   /\\_____/\\   .    *\n" +
+                        "         .    (  -_ -   )  --- AURA MAXIMA ---\n" +
+                        "      *    .  /         \\  .    *\n" +
+                        "         .   /  (     )  \\  .\n" +
+                        "            (___)-----(___)\n" +
+                        "  ===============================================\n" +
+                        "  || VOCÊ É DE MAIOR E ESTA FARMANDO AURA MAXIMA! ||\n" +
+                        "  ==============================================="
+                    );
+                }
+                else if (idade >= 18)
+                {
+                    Console.WriteLine("Você é maior de idade.");
                 }
                 else
                 {
-                    Console.WriteLine("ERRO: Colocar Apenas Números Inteiros. ");
+                    Console.WriteLine("Você é menor de idade.");
                 }
             }
-            catch (Exception ex)
+            else
             {
-                Console.WriteLine($"Erro inesperado: {ex.Message}");
+                Console.WriteLine("ERRO: Digite apenas números inteiros.");
             }
         }
+
         #endregion
 
         #region Verificar Ano Bissexto
@@ -176,12 +191,15 @@ namespace aula01
         private static void VerificarAnoBissexto()
         {
             Console.Clear();
+
             Console.WriteLine("### Verificar Ano Bissexto ###");
             Console.Write("Digite o ano: ");
 
             if (int.TryParse(Console.ReadLine(), out int ano) && ano > 0)
             {
-                bool ehBissexto = (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
+                bool ehBissexto =
+                    (ano % 4 == 0 && ano % 100 != 0)
+                    || (ano % 400 == 0);
 
                 if (ehBissexto)
                 {
@@ -197,9 +215,11 @@ namespace aula01
                 Console.WriteLine("Ano inválido.");
             }
         }
+
         #endregion
 
         #region Ler Número
+
         private static double LerNumero(string mensagem)
         {
             double numero;
@@ -216,12 +236,15 @@ namespace aula01
                 Console.WriteLine("Valor inválido! Digite um número.");
             }
         }
+
         #endregion
 
         #region Verificar Maior e Menor
+
         private static void VerificarMaiorMenor()
         {
             Console.Clear();
+
             Console.WriteLine("### Verificar Número Maior e Menor ###");
 
             double num1 = LerNumero("Digite número A: ");
@@ -235,16 +258,20 @@ namespace aula01
             Console.WriteLine($"O menor número é: {menor}");
             Console.WriteLine($"Ordem do maior para o menor: {maior} , {menor}");
         }
+
         #endregion
 
         #region Verificar Dia da Semana
+
         private static void VerficarDiaSemana()
         {
             Console.Clear();
+
             Console.WriteLine("### Verificar Dia da Semana ###");
             Console.Write("Digite o dia da semana (1-7): ");
 
-            if (int.TryParse(Console.ReadLine(), out int dia) && dia >= 1 && dia <= 7)
+            if (int.TryParse(Console.ReadLine(), out int dia) &&
+                dia >= 1 && dia <= 7)
             {
                 string diaSemana = dia switch
                 {
@@ -255,15 +282,42 @@ namespace aula01
                     5 => "Sexta-feira",
                     6 => "Sábado",
                     7 => "Domingo",
-                    _ => "ERRO: Dia inválido apenas números de 1 a 7.",
+                    _ => "Dia inválido"
                 };
+
                 Console.WriteLine($"O dia da semana é: {diaSemana}");
             }
             else
             {
-                Console.WriteLine("ERRO: Dia inválido apenas números de 1 a 7.");
+                Console.WriteLine("ERRO: Dia inválido. Digite de 1 a 7.");
             }
-        #endregion
         }
+
+        #endregion
+
+        #region Verificar Maior Número
+
+        private static void VerificarMaiorNumero()
+        {
+            Console.Clear();
+
+            Console.WriteLine("### Verificar Maior Número ###");
+            Console.WriteLine();
+
+            double num1 = LerNumero("Digite o número A: ");
+            double num2 = LerNumero("Digite o número B: ");
+
+            if (num1 > num2)
+            {
+                Console.WriteLine($"\nO maior número é: {num1}");
+            }
+            else
+            {
+                Console.WriteLine($"\nO maior número é: {num2}");
+            }
+        }
+
+        #endregion
+
     }
 }

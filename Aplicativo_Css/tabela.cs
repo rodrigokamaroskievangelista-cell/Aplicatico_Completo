@@ -1,5 +1,3 @@
-using static aula01.Tabelas.TabelaCombustivel;
-
 namespace aula01
 {
     internal class Tabelas
@@ -9,6 +7,7 @@ namespace aula01
         // =================================
 
         #region LerNumero
+
         private static int LerNumero()
         {
             int numero;
@@ -20,20 +19,23 @@ namespace aula01
 
             return numero;
         }
+
         #endregion
 
         #region LerDecimal
+
         private static double LerDecimal()
         {
             double numero;
 
             while (!double.TryParse(Console.ReadLine(), out numero))
             {
-                Console.Write("Digite apenas números: ");
+                Console.Write("Digite um número válido: ");
             }
 
             return numero;
         }
+
         #endregion
 
         // =================================
@@ -51,6 +53,7 @@ namespace aula01
             Console.WriteLine("2. Investigação Criminal");
             Console.WriteLine("3. Cálculo de Combustível");
             Console.WriteLine("4. Troca de Valores");
+            Console.WriteLine("5. Desconto de Produto Realizados");
 
             Console.WriteLine();
             Console.Write("Opção: ");
@@ -87,6 +90,10 @@ namespace aula01
                         TrocaDevalores.Iniciar();
                         break;
 
+                    case '5':
+                        DescontoProduto.Iniciar();
+                        break;
+
                     default:
                         Console.WriteLine("\nOpção inválida. Tente novamente.");
                         Console.ReadKey();
@@ -96,7 +103,12 @@ namespace aula01
             } while (tecla.KeyChar != '0');
         }
 
+        // =================================
+        // EXERCÍCIO 11 - IDENTIFICAÇÃO DE GÊNERO
+        // =================================
+
         #region Identificação de Gênero
+
         internal class TabelaGenero
         {
             public static void Iniciar()
@@ -142,16 +154,22 @@ namespace aula01
                 Console.ReadKey();
             }
         }
+
         #endregion
 
+        // =================================
+        // EXERCÍCIO 14 - INVESTIGAÇÃO CRIMINAL
+        // =================================
+
         #region Investigação Criminal
+
         internal class TabelaInvestigacaoCriminal
         {
             public static void Iniciar()
             {
                 Console.Clear();
 
-                Console.WriteLine("Tabela de Investigação Criminal");
+                Console.WriteLine("### Tabela de Investigação Criminal ###");
                 Console.WriteLine();
 
                 int respostasPositivas = 0;
@@ -213,17 +231,22 @@ namespace aula01
                 Console.ReadKey();
             }
         }
+
         #endregion
 
-        #region Posto de Combustivel
-        internal class TabelaCombustivel
+        // =================================
+        // EXERCÍCIO 15 - CÁLCULO DE COMBUSTÍVEL
+        // =================================
 
+        #region Posto de Combustível
+
+        internal class TabelaCombustivel
         {
             public static void Iniciar()
             {
                 Console.Clear();
 
-                Console.WriteLine("## Posto de Combustível do Jorgin ###");
+                Console.WriteLine("### Posto de Combustível do Jorgin ###");
                 Console.WriteLine();
 
                 Console.WriteLine("1. Etanol");
@@ -251,37 +274,44 @@ namespace aula01
                     Console.Write("Informe o preço unitário do combustível: R$ ");
                     double precoUnitario = LerDecimal();
 
-                    if (opcao == 1)
+                    if (litros <= 0 || precoUnitario <= 0)
                     {
-                        if (litros <= 20)
-                            descontoPercentual = 0.03;
-                        else
-                            descontoPercentual = 0.05;
+                        Console.WriteLine("\nLitros e preço devem ser maiores que zero.");
                     }
                     else
                     {
-                        if (litros <= 20)
-                            descontoPercentual = 0.04;
+                        if (opcao == 1)
+                        {
+                            if (litros <= 20)
+                                descontoPercentual = 0.03;
+                            else
+                                descontoPercentual = 0.05;
+                        }
                         else
-                            descontoPercentual = 0.06;
+                        {
+                            if (litros <= 20)
+                                descontoPercentual = 0.04;
+                            else
+                                descontoPercentual = 0.06;
+                        }
+
+                        double valorTotal = litros * precoUnitario;
+                        double valorDesconto = valorTotal * descontoPercentual;
+                        double valorPagar = valorTotal - valorDesconto;
+
+                        Console.WriteLine("\n-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+                        Console.WriteLine("             RESUMO DA COMPRA");
+                        Console.WriteLine("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+
+                        Console.WriteLine($"Código do combustível: {opcao}");
+                        Console.WriteLine($"Nome do combustível: {combustivel}");
+                        Console.WriteLine($"Quantidade de litros: {litros:F2} L");
+                        Console.WriteLine($"Preço unitário: R$ {precoUnitario:F2}");
+                        Console.WriteLine($"Valor total da compra: R$ {valorTotal:F2}");
+                        Console.WriteLine($"Percentual de desconto: {descontoPercentual:P0}");
+                        Console.WriteLine($"Valor do desconto: R$ {valorDesconto:F2}");
+                        Console.WriteLine($"Valor total a pagar: R$ {valorPagar:F2}");
                     }
-
-                    double valorTotal = litros * precoUnitario;
-                    double valorDesconto = valorTotal * descontoPercentual;
-                    double valorPagar = valorTotal - valorDesconto;
-
-                    Console.WriteLine("\n-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
-                    Console.WriteLine("             RESUMO DA COMPRA");
-                    Console.WriteLine("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
-
-                    Console.WriteLine($"Código do combustível: {opcao}");
-                    Console.WriteLine($"Nome do combustível: {combustivel}");
-                    Console.WriteLine($"Quantidade de litros: {litros:F2} L");
-                    Console.WriteLine($"Preço unitário: R$ {precoUnitario:F2}");
-                    Console.WriteLine($"Valor total da compra: R$ {valorTotal:F2}");
-                    Console.WriteLine($"Percentual de desconto: {descontoPercentual:P0}");
-                    Console.WriteLine($"Valor do desconto: R$ {valorDesconto:F2}");
-                    Console.WriteLine($"Valor total a pagar: R$ {valorPagar:F2}");
                 }
                 else
                 {
@@ -292,40 +322,91 @@ namespace aula01
                 Console.WriteLine("Pressione qualquer tecla para continuar...");
                 Console.ReadKey();
             }
+        }
+
         #endregion
 
-            internal class TrocaDevalores
+        // =================================
+        // EXERCÍCIO 16 - TROCA DE VALORES
+        // =================================
+
+        #region Troca de Valores
+
+        internal class TrocaDevalores
+        {
+            public static void Iniciar()
             {
-                public static void Iniciar()
-                {
-                    Console.Clear();
-                    Console.WriteLine("### TROCA DE VALORES INICIADO ###");
-                    Console.WriteLine();
+                Console.Clear();
 
-                    Console.WriteLine("Informe um Valor A: ");
-                    int A = LerNumero();
+                Console.WriteLine("### TROCA DE VALORES INICIADO ###");
+                Console.WriteLine();
 
-                    Console.WriteLine("Informe Valor B: ");
-                    int B = LerNumero();
+                Console.Write("Informe um valor A: ");
+                int A = LerNumero();
 
-                    Console.WriteLine("\n Valores Informados: ");
-                    Console.WriteLine($"A = {A}");
-                    Console.WriteLine($"B = {B}");
+                Console.Write("Informe o valor B: ");
+                int B = LerNumero();
 
-                    int auxiliar = A;
-                    A = B;
-                    B = auxiliar;
+                Console.WriteLine("\nValores informados:");
+                Console.WriteLine($"A = {A}");
+                Console.WriteLine($"B = {B}");
 
-                    Console.WriteLine("\n ### Valores Trocados ###");
-                    Console.WriteLine($"A = {A}");
-                    Console.WriteLine($"B = {B}");
+                int auxiliar = A;
+                A = B;
+                B = auxiliar;
 
-                    Console.WriteLine();
-                    Console.WriteLine("Precione Qualquer tecla para Retornar....");
+                Console.WriteLine("\n### VALORES TROCADOS ###");
+                Console.WriteLine($"A = {A}");
+                Console.WriteLine($"B = {B}");
 
-                    Console.ReadKey();
-                }
+                Console.WriteLine();
+                Console.WriteLine("Pressione qualquer tecla para retornar...");
+                Console.ReadKey();
             }
+        }
+
+        #endregion
+
+        // =================================
+        // EXERCÍCIO 6 - DESCONTO DE PRODUTO
+        // =================================
+
+        #region Desconto de Produto
+
+        internal class DescontoProduto
+        {
+            public static void Iniciar()
+            {
+                Console.Clear();
+
+                Console.WriteLine("### DESCONTO DE PRODUTO ###");
+                Console.WriteLine();
+
+                Console.Write("Informe o valor do produto: R$ ");
+                double valorProduto = LerDecimal();
+
+                double desconto = 0;
+                double valorFinal = valorProduto;
+
+                if (valorProduto > 100)
+                {
+                    desconto = valorProduto * 0.10;
+                    valorFinal = valorProduto - desconto;
+                }
+
+                Console.WriteLine("\n-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+                Console.WriteLine("          RESUMO DA COMPRA");
+                Console.WriteLine("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+
+                Console.WriteLine($"Valor original: R$ {valorProduto:F2}");
+                Console.WriteLine($"Desconto: R$ {desconto:F2}");
+                Console.WriteLine($"Valor final: R$ {valorFinal:F2}");
+
+                Console.WriteLine();
+                Console.WriteLine("Pressione qualquer tecla para continuar...");
+                Console.ReadKey();
+            }
+        #endregion
         }
     }
 }
