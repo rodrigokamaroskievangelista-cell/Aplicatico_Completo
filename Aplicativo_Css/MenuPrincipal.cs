@@ -17,8 +17,8 @@ namespace aula01
             Console.WriteLine("1. Calculadora Científica");
             Console.WriteLine("2. Cálculos de Dias - Idade");
             Console.WriteLine("3. Conversor de Temperatura");
-            Console.WriteLine("4. Cronograma de Horas - Manhã - Tarde - Noite");
-            Console.WriteLine("Tabelas");
+            Console.WriteLine("4. Cronograma de Horas - Manhã - Tarde - Noite - Madrugada");
+            Console.WriteLine("5. Tabelas");
 
             Console.WriteLine();
             Console.Write("Opção: ");
@@ -54,6 +54,10 @@ namespace aula01
 
                     case '4':
                         CronogramaHoras.Iniciar();
+                        break;
+
+                    case '5':
+                        Tabelas.Iniciar();
                         break;
 
                     default:
